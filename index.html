@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a2d">
+  <meta name="description" content="Beyond Lost — a kinder, smarter way to reconnect people with the things that matter.">
+  <title>Beyond Lost — Every item has a way home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement"><span class="spark">✦</span> A little kindness can bring something big back. <span class="announcement-end">Make someone’s day today.</span></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Beyond Lost home">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span>Beyond<span class="brand-light">Lost</span><small>RECONNECT. RETURN. REPEAT.</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="mainNav">
+      <a href="#board">Explore items</a>
+      <a href="#how">How it works</a>
+      <a href="#founders">Our founder</a>
+      <button class="nav-post" id="navPost">＋ Post an item</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-glow glow-one"></div><div class="hero-glow glow-two"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> THE COMMUNITY LOST & FOUND</div>
+        <h1>Lost something?<br><span>Let’s bring it</span><br>back to you.</h1>
+        <p class="hero-description">A lost item is more than just a thing. It could be a favourite bottle, a school bag, or a memory. We help good people find their way back to each other.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="heroPost">＋ Report an item <span>↗</span></button>
+          <a class="btn btn-secondary" href="#board">Explore the board <span>↓</span></a>
+        </div>
+        <div class="hero-trust"><div class="avatar-stack"><i>A</i><i>R</i><i>K</i><i>+</i></div><span><b>Small acts. Big reunions.</b><br>A community that looks out for one another.</span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a lost and found parcel">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="float-card float-top"><span class="float-icon blue">⌕</span><span><b>Search with hope</b><small>Your item might be here</small></span><span class="tiny-check">✓</span></div>
+        <div class="main-illustration">
+          <div class="illustration-shadow"></div>
+          <div class="parcel"><div class="parcel-tape"></div><div class="parcel-heart">♡</div><div class="parcel-label">TO: ITS OWNER<br><small>WITH CARE ✦</small></div></div>
+          <div class="sparkle s1">✦</div><div class="sparkle s2">✧</div><div class="sparkle s3">✦</div>
+          <div class="path-line"></div>
+        </div>
+        <div class="float-card float-bottom"><span class="float-icon peach">♡</span><span><b>A happy reunion</b><small>One post can make it happen</small></span></div>
+        <div class="hero-sticker">GOOD<br>THINGS<br>COME BACK <span>↗</span></div>
+      </div>
+      <a class="scroll-cue" href="#board"><span></span> SCROLL TO EXPLORE</a>
+    </section>
+
+    <section class="quick-stats">
+      <div><span class="stat-icon">⌕</span><span><b>Find what’s missing</b><small>Browse community reports</small></span></div>
+      <div><span class="stat-icon mint">♡</span><span><b>Help someone out</b><small>Share something you found</small></span></div>
+      <div><span class="stat-icon peach">✧</span><span><b>Keep it private</b><small>Contact stays protected</small></span></div>
+    </section>
+
+    <section class="board-section section-wrap" id="board">
+      <div class="section-heading">
+        <div><div class="eyebrow dark-eyebrow">THE COMMUNITY BOARD</div><h2>Let’s find its <span>way home.</span></h2><p>Every listing is a chance to turn “lost” into “found”.</p></div>
+        <button class="btn btn-primary desktop-post" id="boardPost">＋ Create a listing</button>
+      </div>
+      <div class="board-toolbar">
+        <div class="tabs" role="tablist" aria-label="Listing type">
+          <button class="filter-tab active" data-type="All">All items <span id="allCount">0</span></button>
+          <button class="filter-tab" data-type="Lost">Lost <span id="lostCount">0</span></button>
+          <button class="filter-tab" data-type="Found">Found <span id="foundCount">0</span></button>
+        </div>
+        <div class="search-filter">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search items, places..."></label>
+          <select id="categoryFilter" aria-label="Filter by category">
+            <option value="All">All categories</option><option>Electronics</option><option>Clothing</option><option>Accessories</option><option>Books & Stationery</option><option>Bags</option><option>Water bottles</option><option>Keys & Cards</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="match-banner" id="matchBanner"><span class="match-icon">✦</span><div><b>Possible matches found</b><small id="matchText">A lost listing looks similar to a found one.</small></div><button id="showMatches">View matches <span>→</span></button></div>
+      <div class="listing-grid" id="listingGrid"></div>
+      <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><h3>No items found just yet</h3><p>Try another search or be the first to add a listing.</p><button class="btn btn-primary" id="emptyPost">＋ Post an item</button></div>
+      <div class="board-foot"><span id="resultSummary">Showing community listings</span><button class="text-button" id="clearFilters">Clear filters ↗</button></div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="section-wrap">
+        <div class="center-heading"><div class="eyebrow">SIMPLE AS 1, 2, 3</div><h2>Three steps. <span>One reunion.</span></h2><p>Getting something back shouldn’t be complicated.</p></div>
+        <div class="steps-grid">
+          <article class="step-card"><div class="step-number">01 <span>✦</span></div><div class="step-visual visual-one"><div class="mini-window"><div class="mini-dots">● ● ●</div><div class="mini-lines"><i></i><i></i><i></i></div><div class="mini-plus">＋</div></div></div><h3>Post it</h3><p>Lost something or found an item? Add a few details and a photo to help the community recognise it.</p></article>
+          <article class="step-card"><div class="step-number">02 <span>✦</span></div><div class="step-visual visual-two"><div class="magnify">⌕</div><div class="match-chip">MATCH! <span>✓</span></div><div class="mini-item"></div></div><h3>Make a connection</h3><p>Browse, search, and spot possible matches. Send a private claim request without sharing public contact details.</p></article>
+          <article class="step-card"><div class="step-number">03 <span>✦</span></div><div class="step-visual visual-three"><div class="return-heart">♡</div><div class="return-ribbon">BACK HOME</div></div><h3>Bring it home</h3><p>Coordinate a safe handover. Once it’s returned, mark the listing complete and celebrate the reunion.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="founder-section section-wrap" id="founders">
+      <div class="founder-art"><div class="founder-orbit"></div><div class="founder-monogram">A<span>.</span></div><div class="founder-note note-one">IDEAS ✦</div><div class="founder-note note-two">KINDNESS FIRST</div><div class="founder-spark">✧</div></div>
+      <div class="founder-copy"><div class="eyebrow dark-eyebrow">A NOTE FROM THE FOUNDER</div><h2>Big change can start with a <span>small idea.</span></h2><p class="founder-quote">“I believe technology is at its best when it brings people together. Beyond Lost was created to make helping someone feel simple, thoughtful, and accessible to everyone.”</p><div class="founder-person"><div class="founder-avatar">A</div><div><b>Anisha</b><small>Founder · Grade 9</small></div><span class="founder-star">✦</span></div><div class="founder-signoff">Building a kinder, more connected community — one reunion at a time.</div></div>
+    </section>
+
+    <section class="cta-section">
+      <div class="cta-decoration">✳</div><div class="eyebrow">YOUR COMMUNITY NEEDS YOU</div><h2>Someone out there could<br>be looking for <span>your help.</span></h2><p>One quick post could make someone’s whole day.</p><button class="btn btn-light" id="ctaPost">Post a lost or found item <span>↗</span></button>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark"><span></span><span></span><span></span></span><span>Beyond<span class="brand-light">Lost</span><small>RECONNECT. RETURN. REPEAT.</small></span></a><p>Made with purpose, powered by people. <span>♡</span></p><div><a href="#how">How it works</a><a href="#founders">Founder</a><a href="#home">Back to top ↑</a></div><small class="copyright">© 2026 Beyond Lost. Every item deserves a way home.</small></footer>
+
+  <div class="modal-backdrop" id="postModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="postTitle">
+      <button class="modal-close" data-close="postModal" aria-label="Close">×</button>
+      <div class="eyebrow dark-eyebrow">HELP THE COMMUNITY</div><h2 id="postTitle">Create a listing<span>.</span></h2><p class="modal-intro">A few details can help an item find its way home.</p>
+      <form id="postForm">
+        <div class="type-choice"><label><input type="radio" name="type" value="Lost" checked><span class="type-option lost-option">⌕ I lost something</span></label><label><input type="radio" name="type" value="Found"><span class="type-option found-option">♡ I found something</span></label></div>
+        <div class="form-grid"><label class="field full">Item name *<input name="name" required maxlength="55" placeholder="e.g. Blue insulated water bottle"></label>
+          <label class="field">Category *<select name="category" required><option value="">Choose category</option><option>Electronics</option><option>Clothing</option><option>Accessories</option><option>Books & Stationery</option><option>Bags</option><option>Water bottles</option><option>Keys & Cards</option><option>Other</option></select></label>
+          <label class="field">Date *<input type="date" name="date" required></label>
+          <label class="field full">Where? *<input name="place" required maxlength="90" placeholder="e.g. Library, Block B, or City Park"></label>
+          <label class="field full">Short description *<textarea name="description" required maxlength="240" rows="3" placeholder="Colour, brand, special details..."></textarea></label>
+          <label class="field full">Photo (optional)<span class="upload-box"><input type="file" name="photo" id="photoInput" accept="image/*"><span class="upload-symbol">＋</span><span><b>Add an item photo</b><small>JPG, PNG or WEBP · up to 2 MB</small></span><img id="photoPreview" alt="Selected item preview" hidden></span></label>
+          <div class="form-note full">🔒 Your contact details are never shown on the public listing. Keep personal details out of the description.</div>
+        </div><button class="btn btn-primary form-submit" type="submit">Publish listing <span>↗</span></button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="claimModal" aria-hidden="true"><section class="modal small-modal" role="dialog" aria-modal="true" aria-labelledby="claimTitle"><button class="modal-close" data-close="claimModal" aria-label="Close">×</button><div class="eyebrow dark-eyebrow">PRIVATE CONNECTION</div><h2 id="claimTitle">Is this your item<span>?</span></h2><p class="modal-intro" id="claimItemName"></p><form id="claimForm"><label class="field">Your name *<input name="claimant" required maxlength="50" placeholder="Name"></label><label class="field">Why do you think it’s yours? *<textarea name="message" rows="3" required maxlength="300" placeholder="Share a detail that helps verify ownership..."></textarea></label><label class="field">Private reply method (optional)<input name="reply" maxlength="100" placeholder="A safe way to reach you"></label><p class="form-note">Your message is saved privately in this browser demo. Never include passwords or sensitive information.</p><button class="btn btn-primary form-submit" type="submit">Send claim request <span>↗</span></button></form></section></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
